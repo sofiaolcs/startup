@@ -1,5 +1,4 @@
-const { peerProxy } = require('./peerProxy');
-const path = require('path');
+const { peerProxy, notifyMessage } = require('./peerProxy');const path = require('path');
 const express = require('express');
 const {
   connectDatabase,
@@ -385,6 +384,8 @@ app.post('/api/messages', verifyAuth, async (req, res) => {
     await messagesCollection.insertOne(message);
 
     res.status(201).send(message);
+
+    notifyMessage(message).catch(console.error);
   } catch (error) {
     console.error('Error sending message:', error);
     res.status(500).send({ message: 'Unable to send message.' });
