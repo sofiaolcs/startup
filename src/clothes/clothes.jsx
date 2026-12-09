@@ -1,6 +1,7 @@
 import React from 'react';
 import './clothes.css';
 import { NavLink } from 'react-router-dom';
+import { compressImage } from '../compressImage';
 
 export function Clothes() {
 const [clothes, setClothes] = React.useState([]);
@@ -71,17 +72,12 @@ React.useEffect(() => {
     return;
   }
 
-  const reader = new FileReader();
-
-  reader.onload = async () => {
-    await saveClothing(reader.result);
-  };
-
-  reader.onerror = () => {
-    setError('Could not read the image. Please try another one.');
-  };
-
-  reader.readAsDataURL(imageFile);
+  try {
+  const compressedImage = await compressImage(imageFile);
+  await saveClothing(compressedImage);
+  } catch (error) {
+    setError('Could not compress the image. Please try another one.');
+  }
 }
 
  async function handleRemove(id) {

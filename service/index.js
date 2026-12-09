@@ -27,7 +27,7 @@ const port = process.argv.length > 2 ? process.argv[2] : 4000;
 const authCookieName = 'token';
 
 // Middleware
-app.use(express.json());
+app.use(express.json({ limit: '2mb' }));
 app.use(cookieParser());
 
 // Test endpoint
@@ -214,10 +214,8 @@ app.delete('/api/auth/logout', verifyAuth, async (req, res) => {
 
     await sessionsCollection.deleteOne({ token });
 
-    await sessionsCollection.deleteOne({ token });
-
     disconnectUser(token);
-    
+
     res.clearCookie(authCookieName, {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
