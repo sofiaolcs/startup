@@ -111,4 +111,17 @@ async function notifyMessage(message) {
   }
 }
 
-module.exports = { peerProxy, notifyMessage };
+function disconnectUser(token) {
+  for (const socket of connections) {
+    if (socket.token === token) {
+      connections.delete(socket);
+      socket.close(1008, 'Logged out');
+    }
+  }
+}
+
+module.exports = {
+  peerProxy,
+  notifyMessage,
+  disconnectUser,
+};

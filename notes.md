@@ -93,3 +93,13 @@ When state changes, React updates the user interface automatically.
 
 ## DB
 I replaced in-memory arrays with MongoDB collections to permanently store users, clothing items, outfits, and authentication sessions. I also learned how to use database operations such as insertOne(), findOne(), and deleteOne(), securely hash passwords with bcrypt, and protect user data through authentication. Finally, I tested my application to make sure users could register, save clothes, and create outfits without losing their data after refreshing the page.
+
+## Websocket
+### WebSocket integration
+
+- Active connections can be stored in a Set.
+- Private messages should only be sent to authenticated recipients.
+- HTTP can save messages while WebSocket delivers real-time updates.
+- React useEffect manages the WebSocket connection lifecycle.
+- Updating React state automatically updates the interface.
+- Secure HTTPS websites require the wss protocol.

@@ -1,4 +1,9 @@
-const { peerProxy, notifyMessage } = require('./peerProxy');const path = require('path');
+const {
+  peerProxy,
+  notifyMessage,
+  disconnectUser,
+} = require('./peerProxy');
+const path = require('path');
 const express = require('express');
 const {
   connectDatabase,
@@ -209,6 +214,10 @@ app.delete('/api/auth/logout', verifyAuth, async (req, res) => {
 
     await sessionsCollection.deleteOne({ token });
 
+    await sessionsCollection.deleteOne({ token });
+
+    disconnectUser(token);
+    
     res.clearCookie(authCookieName, {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
