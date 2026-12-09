@@ -103,3 +103,11 @@ I replaced in-memory arrays with MongoDB collections to permanently store users,
 - React useEffect manages the WebSocket connection lifecycle.
 - Updating React state automatically updates the interface.
 - Secure HTTPS websites require the wss protocol.
+
+### Image compression
+- Express limits JSON requests to 100 KB by default.
+- The Canvas API can resize and compress images before uploading.
+- WebP reduces image storage and network usage.
+- Increased the Express JSON request limit to 2 MB.
+- Resized clothing images to a maximum of 800 × 800 pixels.
+- Client-side compression helps reduce MongoDB storage usage.
