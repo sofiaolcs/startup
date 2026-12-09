@@ -39,7 +39,7 @@ export function Friends() {
         console.error('Error loading messages:', error);
 
         if (!cancelled) {
-          setError('Unable to load your messages.');
+          setError('Unable to load your messages. Please try again.');
         }
       } finally {
         if (!cancelled) {
@@ -105,7 +105,7 @@ export function Friends() {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.message || 'Unable to send message.');
+        throw new Error(data.message || 'Unable to send message. Please try again.');
       }
 
       setMessages((current) => [...current, data]);

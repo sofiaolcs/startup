@@ -1,11 +1,10 @@
-require('dotenv').config();
-
 const { MongoClient } = require('mongodb');
 
-// Read MongoDB credentials from environment variables
-const hostname = process.env.MONGO_HOSTNAME;
-const username = process.env.MONGO_USERNAME;
-const password = process.env.MONGO_PASSWORD;
+const config = require('./dbConfig.json');
+
+const hostname = config.hostname;
+const username = config.userName;
+const password = config.password;
 
 // Verify that credentials are configured
 if (!hostname || !username || !password) {
