@@ -1,3 +1,4 @@
+const { peerProxy } = require('./peerProxy');
 const path = require('path');
 const express = require('express');
 const {
@@ -466,9 +467,11 @@ async function startServer() {
   try {
     await connectDatabase();
 
-    app.listen(port, () => {
+    const httpServer = app.listen(port, () => {
       console.log(`Server listening on port ${port}`);
     });
+
+    peerProxy(httpServer);
   } catch (error) {
     console.error('Failed to start server:', error);
     process.exit(1);
