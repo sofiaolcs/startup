@@ -27,7 +27,33 @@ img {
   height: 300px;
 }
 
+.clothes-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 20px 0;
+  align-items: center;
+}
+
+.clothes-filters input,
+.clothes-filters select {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  flex: 1;
+  min-width: 180px;
+}
+
+.clothes-filters button {
+  padding: 10px 15px;
+  border-radius: 6px;
+}
+
 @media (max-width: 1000px) {
+  .clothes-filters {
+    flex-direction: column;
+  }
+  
   .clothes {
     grid-template-columns: 1fr;
   }

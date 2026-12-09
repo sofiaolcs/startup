@@ -5,6 +5,8 @@ import { compressImage } from '../compressImage';
 
 export function Clothes() {
 const [clothes, setClothes] = React.useState([]);
+const [search, setSearch] = React.useState('');
+const [filterType, setFilterType] = React.useState('');
 
 React.useEffect(() => {
   async function loadClothes() {
@@ -99,6 +101,17 @@ React.useEffect(() => {
   }
 }
 
+const filteredClothes = clothes.filter((item) => {
+  const matchesSearch = item.name
+    .toLowerCase()
+    .includes(search.trim().toLowerCase());
+
+  const matchesType =
+    filterType === '' || item.type === filterType;
+
+  return matchesSearch && matchesType;
+});
+
   return (
     <main>
       <section>
@@ -177,11 +190,51 @@ React.useEffect(() => {
 
         <h1>My Clothes</h1>
 
+        <div className="clothes-filters">
+        <input
+          type="search"
+          placeholder="Search your clothes..."
+          aria-label="Search clothes"
+          value={search}
+          onChange={(event) => setSearch(event.target.value)}
+        />
+
+        <select
+          aria-label="Filter clothing type"
+          value={filterType}
+          onChange={(event) => setFilterType(event.target.value)}
+        >
+          <option value="">All clothing types</option>
+          <option value="top">Tops</option>
+          <option value="bottom">Bottoms</option>
+          <option value="dress">Dresses</option>
+          <option value="shoes">Shoes</option>
+          <option value="outerwear">Outerwear</option>
+          <option value="accessory">Accessories</option>
+        </select>
+
+        <button
+          type="button"
+          onClick={() => {
+            setSearch('');
+            setFilterType('');
+          }}
+        >
+          Clear filters
+        </button>
+      </div>
+
+      <p>
+        Showing {filteredClothes.length} of {clothes.length} clothing items
+      </p>
+
         <div className="clothes">
           {clothes.length === 0 ? (
             <p>Your closet is empty. Add your first clothing item!</p>
+          ) : filteredClothes.length === 0 ? (
+            <p>No clothing items match your search.</p>
           ) : (
-            clothes.map((item) => (
+            filteredClothes.map((item) => (
               <article key={item.id}>
                 <h2>{item.name}</h2>
                 <p>
