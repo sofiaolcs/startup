@@ -11,6 +11,7 @@ export function Friends() {
   const [loading, setLoading] = React.useState(true);
   const [sending, setSending] = React.useState(false);
   const [error, setError] = React.useState('');
+  const [connected, setConnected] = React.useState(false);
 
   // Load current user and messages
   React.useEffect(() => {
@@ -54,6 +55,54 @@ export function Friends() {
       cancelled = true;
     };
   }, []);
+
+  // Connect to the WebSocket server
+React.useEffect(() => {
+  if (!currentUser) {
+    return;
+  }
+
+  const protocol =
+    window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+
+  const socket = new WebSocket(
+    `${protocol}//${window.location.host}/ws`
+  );
+
+  socket.onmessage = (event) => {
+    const data = JSON.parse(event.data);
+
+    if (data.type === 'connected') {
+      setConnected(true);
+      socket.send('ping');
+    }
+
+    if (data.type === 'newMessage') {
+      setMessages((current) => {
+        const exists = current.some(
+          (msg) => msg.id === data.message.id
+        );
+
+        return exists
+          ? current
+          : [...current, data.message];
+      });
+    }
+  };
+
+  socket.onclose = () => {
+    setConnected(false);
+  };
+
+  socket.onerror = (error) => {
+    console.error('WebSocket error:', error);
+    setConnected(false);
+  };
+
+  return () => {
+    socket.close();
+  };
+}, [currentUser]);
 
   // Find users who have exchanged messages
   const friendEmails = [
@@ -159,6 +208,10 @@ export function Friends() {
       <section>
         <h2>My Conversations</h2>
 
+        <p className="connection-status">
+          {connected ? '🟢 Live chat connected' : '⚪ Disconnected'}
+        </p>
+        
         {loading ? (
           <p>Loading conversations...</p>
         ) : filteredFriends.length > 0 ? (
